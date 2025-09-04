@@ -37,11 +37,11 @@ response = {}
 properties = {}
 
 try:
-    url = base_url+"/data"
+    url = "https://" + base_url + "/data"
     resp = requests.get(url, headers=headers, auth=(username, password), verify=False, timeout=REQUEST_GET_TIMEOUT)
     if resp.status_code == 200 :
         response["succeeded"] = True
-        response["result_msg"] = "Successfully connected to RedSeal - "+str(resp.content)
+        response["result_msg"] = "Successfully connected to RedSeal: " + url
     else:
         response["succeeded"] = False
         response["result_msg"] = "Could not connect to RedSeal"
